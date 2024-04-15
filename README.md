@@ -11,11 +11,21 @@ Firewall Builder is a GUI firewall management application for iptables, PF, Cisc
 Installation instructions
 =========================
 
+Required Redhat packages
+------------------------
+```
+ sudo dnf install git cmake libxml2-devel libxslt-devel qt5-qtbase-devel qt5-qtbase-common qt5-qttools-common
+```
 
-Ubuntu
----------
+Required Ubuntu packages
+------------------------
 ```
  sudo apt install git cmake libxml2-dev libxslt-dev libsnmp-dev qt5-default qttools5-dev-tools
+```
+
+Build
+-----
+```
  git clone https://github.com/fwbuilder/fwbuilder.git
  mkdir build
  cd build
@@ -23,13 +33,14 @@ Ubuntu
  make
  sudo make install
 ```
+
 Note: default destination is /usr/local. This is configurable:
 ```
  cmake ../fwbuilder -DCMAKE_INSTALL_PREFIX=/usr
 ```
 
 Create deb package
----------
+------------------
 ```
 debuild -us -uc --lintian-opts --profile debian
 ```
