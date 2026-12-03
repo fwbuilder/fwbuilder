@@ -23,6 +23,18 @@ Ubuntu
  make
  sudo make install
 ```
+
+openSUSE
+---------
+```
+ sudo zypper install git cmake libxml2-devel libxslt-devel net-snmp-devel libqt5-qtbase-devel libqt5-qttools
+ git clone https://github.com/fwbuilder/fwbuilder.git
+ mkdir build
+ cd build
+ cmake ../fwbuilder
+ make
+ sudo make install
+```
 Note: default destination is /usr/local. This is configurable:
 ```
  cmake ../fwbuilder -DCMAKE_INSTALL_PREFIX=/usr
