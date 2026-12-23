@@ -23,6 +23,7 @@
 
 */
 
+#pragma GCC diagnostic ignored "-Warray-bounds"
 
 #include <fstream>
 #include <iostream>
