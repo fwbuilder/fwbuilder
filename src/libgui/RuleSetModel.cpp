@@ -172,13 +172,12 @@ void RuleSetModel::initModel()
 
     root = new RuleNode(RuleNode::Root,"root");
 
-    int row = 1;
     QHash<QString,RuleNode*> groups;
     RuleNode* node;
     RuleNode* group;
 
     QElapsedTimer t; t.start();
-    for (FWObject::iterator i=ruleset->begin(); i!=ruleset->end(); i++, row++)
+    for (FWObject::iterator i=ruleset->begin(); i!=ruleset->end(); i++)
     {
 
         Rule *r = Rule::cast( *i );
