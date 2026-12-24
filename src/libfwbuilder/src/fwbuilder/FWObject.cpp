@@ -1216,24 +1216,27 @@ void FWObject::clearChildren(bool recursive)
     FWObjectDatabase *dbr = getRoot();
 
     checkReadOnly();
-
+#ifdef FWB_DEBUG
     int referenced_children = 0;
     int total_children = 0;
-
+#endif
     for(list<FWObject*>::iterator m=begin(); m!=end(); ++m)
     {
         FWObject *o = *m;
-
+#ifdef FWB_DEBUG
         total_children++;
-
+#endif
         if (recursive) o->clearChildren(recursive);
         o->unref();
         if(o->ref_counter==0)
         {
             if (dbr) dbr->removeFromIndex( o->getId() );
             delete o;
-        } else
+        }
+#ifdef FWB_DEBUG
+        else
             referenced_children++;
+#endif
     }
     clear();
     setDirty(true);

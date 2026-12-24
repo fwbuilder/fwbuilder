@@ -24,7 +24,7 @@
 
 */
 
-
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 
 #include "version.h"
 #include "fwbuilder/XMLTools.h"

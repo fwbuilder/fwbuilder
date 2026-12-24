@@ -291,9 +291,8 @@ void ND_ProgressPage::crawlerFinished()
 
     logLine(tr("Discovered %1 addresses").arg(discovered_addresses.size()));
 
-    int cntr = 0;
     map<InetAddr, CrawlerFind>::iterator j;
-    for(j = discovered_addresses.begin(); j!=discovered_addresses.end(); ++j,++cntr)
+    for(j = discovered_addresses.begin(); j!=discovered_addresses.end(); ++j)
     {
         ObjectDescriptor od( &(j->second) );
         od.addr = j->first;

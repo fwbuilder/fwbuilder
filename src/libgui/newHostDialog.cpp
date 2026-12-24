@@ -403,8 +403,7 @@ void newHostDialog::showPage(const int page)
 
         m_dialog->templateList->clear();
 
-        int n=0;
-        for (list<FWObject*>::iterator m=fl.begin(); m!=fl.end(); m++,n++)
+        for (list<FWObject*>::iterator m=fl.begin(); m!=fl.end(); m++)
         {
             FWObject *o=*m;
 

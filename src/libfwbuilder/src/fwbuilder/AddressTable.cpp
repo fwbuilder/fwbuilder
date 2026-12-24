@@ -133,7 +133,6 @@ void AddressTable::loadFromSource(bool ipv6, FWOptions *options,
     string buf;
     size_type pos;
     int line = 1;
-    int cntr = 0;
 
     Address *new_addr;
 
@@ -202,7 +201,6 @@ void AddressTable::loadFromSource(bool ipv6, FWOptions *options,
                     {
                         getRoot()->add(new_addr);
                         addRef(new_addr);
-                        cntr++;
                     }
                 }
             }
@@ -235,7 +233,6 @@ void AddressTable::loadFromSource(bool ipv6, FWOptions *options,
             {
                 getRoot()->add(new_addr);
                 addRef(new_addr);
-                cntr++;
             }
             new_addr->setBool(".rule_error", true);
             new_addr->setStr(".error_msg", exmess.str());
